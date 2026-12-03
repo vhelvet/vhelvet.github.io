@@ -2,266 +2,294 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON = id => `<svg aria-hidden="true"><use href="assets/icons.svg#${id}"/></svg>`;
 
-/* ---------- Hero state machine ---------- */
-const STATES = [
-  {id:'q0', name:'Question', t:'Every project starts with a question', d:'For aiPHeed: which CALABARZON provinces are likely to reach high food-insecurity risk next quarter, and why?'},
-  {id:'q1', name:'Data', t:'Only what was known at the time', d:'FNRI survey levels, prices, weather and Filipino and English news, using only data published before each forecast\'s issue date.'},
-  {id:'q2', name:'Model', t:'Pick the model the problem needs', d:'LightGBM with SHAP explanations for aiPHeed; a ResNeXt-50 + LSTM network for VeriFeed\'s deepfake detection.'},
-  {id:'q3', name:'Build', t:'Wrap it in real software', d:'FastAPI, Django REST and Flask APIs behind Vue 3 and React interfaces, plus a Chrome extension.'},
-  {id:'q4', name:'Test', t:'Then try to break it', d:'Playwright scripts, API mocking and auth tests at Accur8; 329 backend integration tests in aiPHeed. A failure goes back to Build.'},
-  {id:'q5', name:'Ship', t:'Accepted: it ships', d:'Live on Vercel, Render and Railway; VeriFeed is published on the Chrome Web Store and Microsoft Edge Add-ons.', accept:true},
-];
-const EDGES = [[0,1,'frame'],[1,2,'features'],[2,3,'serve'],[3,4,'verify'],[4,5,'pass'],[4,3,'fail']];
-const TAPE = ['frame','features','serve','verify','fail','serve','verify','pass'];
-const svg = $('#svg'), fig = $('#fig'), tapeEl = $('#tape'), cap = $('#caption'), mState = $('#m-state');
-let pos = [], cur = 0, head = 0, timer = null, seen = new Set([0]), hotEdge = null, mx = 0, my = 0;
-
-tapeEl.innerHTML = TAPE.map(s => `<span>${s}</span>`).join('');
-const tapeCells = $$('span', tapeEl);
-
-function layout(W, H) {
-  const narrow = W < 520;
-  if (!narrow) {
-    const pad = 46, y1 = H * 0.36, y2 = H * 0.78, step = (W - pad * 2) / 3;
-    return [[pad, y1],[pad + step, y1],[pad + step * 2, y1],[W - pad, y1],[W - pad - step * 0.9, y2],[pad + step * 0.6, y2]];
+/* ---------- Hero: constellation canvas ---------- */
+const cv = $('#net'), ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, pts = [], mouse = {x: -999, y: -999}, heroOn = true, raf = 0;
+function sizeNet() {
+  const r = cv.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(Math.min(110, W * H / 14000));
+  pts = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .6, hub: Math.random() < .08}));
+  if (reduce) frame();
+}
+function frame() {
+  ctx.clearRect(0, 0, W, H);
+  const L = 130;
+  for (const p of pts) {
+    if (!reduce) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    const dx = mouse.x - p.x, dy = mouse.y - p.y, d = Math.hypot(dx, dy);
+    if (d < 180 && !reduce) { p.x += dx * .006; p.y += dy * .006; }
   }
-  const xs = [W * 0.16, W * 0.5, W * 0.84], ys = [H * 0.22, H * 0.68];
-  return [[xs[0], ys[0]],[xs[1], ys[0]],[xs[2], ys[0]],[xs[2], ys[1]],[xs[1], ys[1]],[xs[0], ys[1]]];
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d < L) { ctx.strokeStyle = `rgba(255,120,190,${(1 - d / L) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  }
+  for (const p of pts) {
+    const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+    if (d < 180) { ctx.strokeStyle = `rgba(255,46,147,${(1 - d / 180) * .7})`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+    ctx.fillStyle = p.hub ? '#ff2e93' : 'rgba(255,190,225,.75)';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.hub ? p.r + 1.8 : p.r, 0, 7); ctx.fill();
+    if (p.hub) { ctx.fillStyle = 'rgba(255,46,147,.15)'; ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, 7); ctx.fill(); }
+  }
+  if (!reduce && heroOn) raf = requestAnimationFrame(frame);
 }
-function edgePath(a, b, fail) {
-  const [x1, y1] = pos[a], [x2, y2] = pos[b], r = 24;
-  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-  const sx = x1 + ux * r, sy = y1 + uy * r, ex = x2 - ux * (r + 5), ey = y2 - uy * (r + 5);
-  const bend = fail ? 48 : 0, nx = uy, ny = -ux;
-  const cx = (sx + ex) / 2 + nx * bend, cy = (sy + ey) / 2 + ny * bend;
-  const mxp = (sx + 2 * cx + ex) / 4, myp = (sy + 2 * cy + ey) / 4, off = fail ? 14 : (Math.abs(uy) > .8 ? 24 : 11);
-  return {d:`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`, lx: mxp + nx * off, ly: myp + ny * off + 4};
-}
-function draw() {
-  const W = fig.clientWidth, H = fig.clientHeight;
-  if (!W || !H) return;
-  pos = layout(W, H).map(([x, y]) => [x + mx * 6, y + my * 4]);
-  let h = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
-  h += `<path class="edge" d="M${pos[0][0] - 46},${pos[0][1]} L${pos[0][0] - 29},${pos[0][1]}" marker-end="url(#ah)" style="color:var(--muted)"/>`;
-  EDGES.forEach(([a, b, s], i) => {
-    const p = edgePath(a, b, s === 'fail');
-    const hot = hotEdge === i ? ' hot' : '';
-    h += `<path class="edge${hot}" d="${p.d}" marker-end="url(#ah)" style="color:${hot ? 'var(--red)' : 'var(--muted)'}"/><text class="elbl${hot}" x="${p.lx}" y="${p.ly}">${esc(s)}</text>`;
-  });
-  STATES.forEach((s, i) => {
-    const [x, y] = pos[i];
-    const cls = ['st', i === cur ? 'on' : '', seen.has(i) && i !== cur ? 'seen' : ''].join(' ');
-    const below = (W < 520 ? i >= 3 : i >= 4) ? 44 : -36;
-    h += `<g class="${cls}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.name)} state${s.accept ? ', accepting' : ''}" aria-pressed="${i === cur}">
-      <circle class="ring" cx="${x}" cy="${y}" r="24"/>${s.accept ? `<circle class="inner" cx="${x}" cy="${y}" r="19" style="stroke:${i === cur ? '#fff' : 'var(--ink)'}"/>` : ''}
-      <text class="id" x="${x}" y="${y + 4}">${s.id}</text><text class="lbl" x="${x}" y="${y + below}">${esc(s.name)}</text></g>`;
-  });
-  svg.innerHTML = h;
-}
-function show(i, via) {
-  cur = i; seen.add(i);
-  const s = STATES[i];
-  cap.innerHTML = `<b>${esc(s.t)}</b>${esc(s.d)}${s.accept && via === 'run' ? ' <span class="verdict">String accepted.</span>' : ''}`;
-  mState.textContent = `State ${s.id} · ${s.name}${s.accept ? ' (accepting)' : ''}`;
-  draw();
-}
-function step() {
-  if (head >= TAPE.length) { reset(); return false; }
-  const sym = TAPE[head];
-  const ei = EDGES.findIndex(([a, , s]) => a === cur && s === sym);
-  tapeCells.forEach((c, k) => { c.classList.toggle('read', k < head); c.classList.toggle('cur', k === head); });
-  tapeCells[head].scrollIntoView({block:'nearest', inline:'nearest', behavior: reduce ? 'auto' : 'smooth'});
-  head++;
-  if (ei < 0) return false;
-  hotEdge = ei; show(EDGES[ei][1], 'run');
-  if (head >= TAPE.length) { tapeCells.forEach(c => { c.classList.add('read'); c.classList.remove('cur'); }); return false; }
-  return true;
-}
-function stop() { clearInterval(timer); timer = null; $('#run').textContent = 'Run'; }
-function run() {
-  if (timer) { stop(); return; }
-  if (head >= TAPE.length) reset();
-  $('#run').textContent = 'Pause';
-  if (!step()) { stop(); return; }
-  timer = setInterval(() => { if (!step()) stop(); }, reduce ? 400 : 1100);
-}
-function reset() {
-  stop(); head = 0; hotEdge = null; seen = new Set([0]);
-  tapeCells.forEach(c => c.classList.remove('read', 'cur'));
-  show(0); cap.innerHTML = '<b>Every project starts with a question</b>Press Run to read the input tape, or pick any state to see where it shows up in my work.';
-}
-$('#run').addEventListener('click', run);
-$('#step').addEventListener('click', () => { stop(); step(); });
-$('#reset').addEventListener('click', reset);
-svg.addEventListener('click', e => { const g = e.target.closest('.st'); if (g) { stop(); hotEdge = null; show(+g.dataset.i); } });
-svg.addEventListener('keydown', e => {
-  const g = e.target.closest('.st'); if (!g) return;
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); hotEdge = null; show(+g.dataset.i); $(`.st[data-i="${g.dataset.i}"]`, svg)?.focus(); }
-});
-if (!reduce && matchMedia('(pointer: fine)').matches) {
-  let raf = 0;
-  fig.addEventListener('pointermove', e => {
-    const r = fig.getBoundingClientRect();
-    mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-    if (!raf) raf = requestAnimationFrame(() => { raf = 0; if (!svg.contains(document.activeElement)) draw(); });
-  });
-  fig.addEventListener('pointerleave', () => { mx = my = 0; draw(); });
-}
-const figRO = new ResizeObserver(draw); figRO.observe(fig);
-show(0); cap.innerHTML = '<b>Every project starts with a question</b>Press Run to read the input tape, or pick any state to see where it shows up in my work.';
-if (!reduce) setTimeout(() => { if (!timer && head === 0) run(); }, 1400);
+const hero = $('#home');
+hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+const netRO = new ResizeObserver(sizeNet); netRO.observe(cv);
+const heroIO = new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; cancelAnimationFrame(raf); if (heroOn && !reduce) raf = requestAnimationFrame(frame); });
+heroIO.observe(hero);
 
-/* ---------- Skills ---------- */
-const SK = [
-  ['Languages', [
-    ['python','Python','aiPHeed model and API, VeriFeed detection API, Bean There backend'],
-    ['typescript','TypeScript','aiPHeed React dashboard'],
-    ['javascript','JavaScript','VeriFeed extension, NieR: Automata, Mobilizer'],
-    ['openjdk','Java','Java Programming I, University of Helsinki'],
-    [null,'SQL','Bean There schema and queries (MySQL, SQLite)','SQL'],
-    ['html5','HTML and CSS','Every front end here, including this site'],
-  ]],
-  ['Frontend', [
-    ['vuedotjs','Vue 3','Bean There, VeriFeed website, NieR: Automata'],
-    ['react','React','aiPHeed dashboard, Mobilizer'],
-    ['vite','Vite','Build tool across the Vue and React projects'],
-    ['tailwindcss','Tailwind CSS','aiPHeed, Bean There'],
-    [null,'D3.js','NieR: Automata DFA animation','D3'],
-    ['leaflet','Leaflet','aiPHeed province map'],
-    ['googlechrome','Chrome Extension (MV3)','VeriFeed in-feed content script and popup'],
-    [null,'Bootstrap','SpedHub accessible dashboards','B'],
-  ]],
-  ['Backend', [
-    ['fastapi','FastAPI','aiPHeed forecast, explanation and report API'],
-    ['django','Django REST Framework','Bean There API; VeriFeed web platform'],
-    ['flask','Flask','VeriFeed detection API'],
-    ['nodedotjs','Node.js and Express','Mobilizer records system'],
-    [null,'REST API design and auth','JWT, OTP email verification, role-based permissions','API'],
-  ]],
-  ['Databases', [
-    ['mysql','MySQL','Bean There production configuration'],
-    ['sqlite','SQLite','aiPHeed, Mobilizer, Bean There development'],
-    [null,'Schema design','Bean There cafés, reviews and favourites with rating recalculation','ER'],
-  ]],
-  ['Testing & QA', [
-    [null,'Playwright','Accur8 internship test scripts; Mobilizer end-to-end tests','PW'],
-    ['pytest','pytest','aiPHeed backend: 329 integration tests'],
-    [null,'API and integration testing','API mocking and authentication testing at Accur8','API'],
-    [null,'Test case design and bug reporting','Documented test cases in sprint cycles at Accur8','QA'],
-  ]],
-  ['ML & Data', [
-    [null,'LightGBM','aiPHeed forecasting model (FINAL, RATE + MIND)','LG'],
-    [null,'SHAP','Exact per-forecast contributions in aiPHeed','SH'],
-    ['pandas','pandas','aiPHeed data pipelines'],
-    ['scikitlearn','scikit-learn','aiPHeed evaluation'],
-    ['pytorch','PyTorch','VeriFeed ResNeXt-50 + LSTM training'],
-    ['opencv','OpenCV','VeriFeed frame extraction and face crops'],
-    [null,'XLM-RoBERTa (NLP)','aiPHeed zero-shot scoring of Filipino and English news','NLP'],
-  ]],
-  ['Tools & Platforms', [
-    ['git','Git and GitHub','Version control for every project'],
-    ['docker','Docker','aiPHeed backend container'],
-    ['vercel','Vercel','aiPHeed, VeriFeed, Bean There and NieR front ends'],
-    ['render','Render','aiPHeed API'],
-    ['railway','Railway','VeriFeed detection API'],
-    ['figma','Figma','Lauviah hackathon prototype'],
-    ['bitbucket','Bitbucket','Listed on my résumé'],
-    [null,'Agile / Scrum','Sprint cycles during my internship','AG'],
-  ]],
+/* ---------- Hero: parallax collage ---------- */
+const stage = $('#stage');
+if (fine && !reduce) {
+  hero.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    $$('[data-depth]', stage).forEach(el => { const d = +el.dataset.depth; el.style.transform = `translate(${-x * d}px,${-y * d}px) rotate(${x * d * .04}deg)`; });
+  });
+  hero.addEventListener('pointerleave', () => $$('[data-depth]', stage).forEach(el => el.style.transform = ''));
+}
+
+/* ---------- Hero: role rotator ---------- */
+const roles = ['ML-powered web apps', 'automated test suites', 'full-stack systems', 'interactive visualizations'];
+const rot = $('#rot');
+if (!reduce) {
+  let ri = 0, ci = roles[0].length, del = true;
+  const tick = () => {
+    const w = roles[ri];
+    if (del) { ci--; if (ci <= 0) { del = false; ri = (ri + 1) % roles.length; } }
+    else { ci++; if (ci >= roles[ri].length) { del = true; rot.textContent = roles[ri]; return setTimeout(tick, 2200); } }
+    rot.textContent = roles[ri].slice(0, Math.max(ci, 0)) || '​';
+    setTimeout(tick, del ? 35 : 70);
+  };
+  setTimeout(tick, 2600);
+}
+
+/* ---------- Marquee ---------- */
+const TECH = [['python','Python'],['typescript','TypeScript'],['javascript','JavaScript'],['react','React'],['vuedotjs','Vue 3'],['fastapi','FastAPI'],['django','Django'],['flask','Flask'],['nodedotjs','Node.js'],['pytorch','PyTorch'],['scikitlearn','scikit-learn'],['pandas','pandas'],['tailwindcss','Tailwind'],['mysql','MySQL'],['sqlite','SQLite'],['pytest','pytest'],['docker','Docker'],['git','Git'],['vercel','Vercel'],['figma','Figma']];
+const half = TECH.map(([i, n]) => `<span>${ICON(i)}${esc(n)}</span>`).join('');
+$('#track').innerHTML = half + half;
+
+/* ---------- Counters ---------- */
+const cIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cIO.unobserve(e.target);
+  const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+  if (reduce) return;
+  const t0 = performance.now(), dur = 1400;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold: .6});
+$$('[data-count]').forEach(el => cIO.observe(el));
+
+/* ---------- Projects ---------- */
+const P = [
+  {id:'aipheed', name:'aiPHeed', kind:'ML forecasting · Thesis', url:'aipheed.vercel.app', live:'https://aipheed.vercel.app/', code:'https://github.com/vhelvet/aiPHeed', cs:'cs-aipheed',
+   line:'Forecasts food-insecurity risk for 5 CALABARZON provinces, 1–2 quarters ahead.',
+   tags:[['86.1% accuracy',1],['SHAP explanations'],['FastAPI'],['React + TypeScript'],['LightGBM']],
+   icon:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+   shots:[['aip-map','Risk map and regional forecast index'],['aip-shap','SHAP drivers behind a forecast'],['aip-news','Province detail with news context'],['aip-trend','Risk trends over time']]},
+  {id:'verifeed', name:'VeriFeed', kind:'Computer vision · Browser extension', url:'verifeed.vercel.app', live:'https://verifeed.vercel.app/', code:'https://github.com/vhelvet/verifeed', cs:'cs-verifeed',
+   line:'Flags deepfake videos right inside the Facebook feed.',
+   tags:[['Chrome & Edge stores',1],['ResNeXt-50 + LSTM'],['PyTorch'],['Flask API']],
+   icon:'<path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+   shots:[['vf-home','Project website'],['vf-verdict','Extension verdict: 98% manipulated',1],['vf-install','Install from Chrome or Edge'],['vf-about','How the extension works']]},
+  {id:'bean', name:'Bean There', kind:'Full-stack · Local discovery', url:'bean-there-cd.vercel.app', live:'https://bean-there-cd.vercel.app/', code:'https://github.com/vhelvet/bean-there', cs:'cs-bean',
+   line:'A café directory for Dasmariñas with search, reviews and favourites.',
+   tags:[['Django REST API',1],['Vue 3 + Pinia'],['Tailwind'],['MySQL']],
+   icon:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+   shots:[['bt-home','Home'],['bt-directory','Café directory'],['bt-cafe','Café page with favourites'],['bt-about','Community feedback']]},
+  {id:'nier', name:'NieR: Automata', kind:'Interactive simulator · Theory', url:'nier-automata-theory.vercel.app', live:'https://nier-automata-theory.vercel.app/', code:'https://github.com/vhelvet/NieR-Automata', cs:'cs-nier',
+   line:'Watch regular expressions run as a DFA, CFG and PDA, step by step.',
+   tags:[['Vue 3 + D3.js',1],['Animated DFA'],['PDA design']],
+   icon:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.4 11l9.2-4M7.4 13l9.2 4"/>',
+   shots:[['at-dfa','DFA mid-run with live state'],['at-regex','Pick an expression, test strings',1]]},
 ];
-const tabs = $('#tabs'), panels = $('#panels');
-tabs.innerHTML = SK.map(([n, items], i) => `<button role="tab" id="t${i}" aria-controls="p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(n)}<small>${items.length}</small></button>`).join('');
-panels.innerHTML = SK.map(([n, items], i) => `<div class="panel" role="tabpanel" id="p${i}" aria-labelledby="t${i}" ${i ? 'hidden' : ''}>${items.map(([ic, name, where, mono], k) =>
-  `<div class="tile" style="animation-delay:${k * 40}ms"><span class="ic" aria-hidden="true">${ic ? `<svg><use href="assets/icons.svg#${ic}"/></svg>` : `<i>${esc(mono)}</i>`}</span><h4>${esc(name)}</h4><p>${esc(where)}</p></div>`).join('')}</div>`).join('');
-function selectTab(i, focus) {
-  $$('[role=tab]', tabs).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-  $$('[role=tabpanel]', panels).forEach((p, k) => { p.hidden = k !== i; if (k === i) { p.classList.remove('anim'); void p.offsetWidth; p.classList.add('anim'); } });
-  if (focus) $(`#t${i}`).focus();
+const plist = $('#plist'), pdetail = $('#pdetail'), screen = $('#screen'), dots = $('#dots'), capline = $('#capline'), purl = $('#purl');
+plist.innerHTML = P.map((p, i) => `<button class="ptab" role="tab" id="pt${i}" aria-selected="${i === 0}" aria-controls="pdetail" tabindex="${i ? -1 : 0}"><span class="dot"><svg viewBox="0 0 24 24">${p.icon}</svg></span><strong>${esc(p.name)}</strong><small>${esc(p.kind)}</small><span class="prog"><b></b></span></button>`).join('');
+let pi = 0, si = 0, cycle = null, inView = false;
+const SHOT_MS = 3600;
+function renderProject(i, focus) {
+  pi = i; si = 0; const p = P[i];
+  $$('.ptab', plist).forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+  if (focus) $(`#pt${i}`).focus();
+  pdetail.innerHTML = `<div class="swap"><p>${esc(p.line)}</p><ul class="tags">${p.tags.map(([t, h]) => `<li${h ? ' class="hl"' : ''}>${esc(t)}</li>`).join('')}</ul>
+    <div class="plinks"><button class="btn small fill" type="button" data-cs="${p.cs}">Case study <span class="ar" aria-hidden="true">→</span></button>
+    <a class="btn small ghost" href="${p.live}" target="_blank" rel="noopener">Live site ↗<span class="sr"> (opens in a new tab)</span></a>
+    <a class="btn small ghost" href="${p.code}" target="_blank" rel="noopener">${ICON('github')}Code<span class="sr"> (opens in a new tab)</span></a></div></div>`;
+  purl.textContent = p.url;
+  screen.innerHTML = p.shots.map(([f, c, contain], k) => `<img class="${contain ? 'contain ' : ''}${k === 0 ? 'on' : ''}" src="assets/img/${f}-1600.webp" srcset="assets/img/${f}-800.webp 800w, assets/img/${f}-1600.webp 1600w" sizes="(max-width:1020px) 92vw, 700px" alt="${esc(p.name)}: ${esc(c)}" ${k ? 'loading="lazy"' : ''}>`).join('') + `<button class="zoom" type="button">Enlarge ⤢</button>`;
+  dots.innerHTML = p.shots.map((s, k) => `<button type="button" aria-label="Screenshot ${k + 1}: ${esc(s[1])}" aria-current="${k === 0}"></button>`).join('');
+  showShot(0); restart();
 }
-tabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) selectTab(+b.id.slice(1)); });
-tabs.addEventListener('keydown', e => {
-  const i = +document.activeElement.id.slice(1), n = SK.length;
-  if (e.key === 'ArrowRight') selectTab((i + 1) % n, true);
-  else if (e.key === 'ArrowLeft') selectTab((i - 1 + n) % n, true);
-  else if (e.key === 'Home') selectTab(0, true);
-  else if (e.key === 'End') selectTab(n - 1, true);
-  else return;
-  e.preventDefault();
+function showShot(k) {
+  si = k; const p = P[pi];
+  $$('img', screen).forEach((im, j) => im.classList.toggle('on', j === k));
+  $$('button', dots).forEach((d, j) => d.setAttribute('aria-current', j === k));
+  capline.textContent = p.shots[k][1];
+  const bar = $(`#pt${pi} .prog b`);
+  if (bar && !reduce) { bar.style.transition = 'none'; bar.style.width = (k / p.shots.length * 100) + '%'; void bar.offsetWidth; bar.style.transition = `width ${SHOT_MS}ms linear`; bar.style.width = ((k + 1) / p.shots.length * 100) + '%'; }
+}
+function restart() {
+  clearInterval(cycle); if (reduce || !inView) return;
+  cycle = setInterval(() => { const n = P[pi].shots.length; if (si + 1 < n) showShot(si + 1); else renderProject((pi + 1) % P.length); }, SHOT_MS);
+}
+plist.addEventListener('click', e => { const b = e.target.closest('.ptab'); if (b) renderProject(+b.id.slice(2)); });
+plist.addEventListener('keydown', e => {
+  const n = P.length; let k = null;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') k = (pi + 1) % n;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') k = (pi - 1 + n) % n;
+  if (k !== null) { e.preventDefault(); renderProject(k, true); }
 });
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; showShot($$('button', dots).indexOf(b)); restart(); });
+const frameEl = $('#frame');
+frameEl.addEventListener('pointerenter', () => clearInterval(cycle));
+frameEl.addEventListener('pointerleave', () => { frameEl.style.transform = ''; restart(); });
+if (fine && !reduce) frameEl.addEventListener('pointermove', e => {
+  const r = frameEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  frameEl.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 6}deg)`;
+});
+screen.addEventListener('click', e => { if (e.target.closest('.zoom') || e.target.tagName === 'IMG') { const im = $$('img', screen)[si]; openLB(im.currentSrc || im.src, P[pi].shots[si][1], im.alt); } });
+const showIO = new IntersectionObserver(([e]) => { inView = e.isIntersecting; inView ? restart() : clearInterval(cycle); }, {threshold: .35});
+showIO.observe($('.show'));
+renderProject(0);
 
-/* ---------- Navigation ---------- */
-const top = $('#top'), nav = $('#nav'), ind = $('.ind', nav), menuBtn = $('.menu-btn');
+/* ---------- Dialogs ---------- */
+let lastFocus = null;
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-cs]');
+  if (o) { const d = $('#' + o.dataset.cs); lastFocus = o; clearInterval(cycle); d.showModal(); return; }
+  const c = e.target.closest('[data-close]'); if (c) c.closest('dialog').close();
+  const f = e.target.closest('[data-full]'); if (f) { const im = $('img', f); openLB(f.dataset.full, im.alt, im.alt); }
+});
+$$('dialog.cs').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { lastFocus?.focus(); restart(); });
+});
+const lb = $('#lb'), lbImg = $('#lb-img');
+function openLB(src, cap, alt) { lbImg.src = src.replace('-800.webp', '-1600.webp'); lbImg.alt = alt || cap; $('#lb-cap').textContent = cap; lb.showModal(); }
+$('#lb-close').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+/* ---------- Skills orbit ---------- */
+const SK = [
+  // [icon, name, category, where, mono]
+  ['python','Python','Languages','aiPHeed, VeriFeed and Bean There backends'],
+  ['typescript','TypeScript','Languages','aiPHeed React dashboard'],
+  ['javascript','JavaScript','Languages','VeriFeed extension, NieR: Automata, Mobilizer'],
+  ['openjdk','Java','Languages','Java Programming I, University of Helsinki'],
+  [null,'SQL','Databases','Bean There schema and queries','SQL'],
+  ['vuedotjs','Vue 3','Frontend','Bean There, VeriFeed site, NieR: Automata'],
+  ['react','React','Frontend','aiPHeed dashboard, Mobilizer'],
+  ['tailwindcss','Tailwind CSS','Frontend','aiPHeed, Bean There'],
+  [null,'D3.js','Frontend','NieR: Automata DFA animation','D3'],
+  ['leaflet','Leaflet','Frontend','aiPHeed province map'],
+  ['googlechrome','Chrome Extension','Frontend','VeriFeed content script and popup (MV3)'],
+  ['fastapi','FastAPI','Backend','aiPHeed forecast and report API'],
+  ['django','Django REST','Backend','Bean There API; VeriFeed web platform'],
+  ['flask','Flask','Backend','VeriFeed detection API'],
+  ['nodedotjs','Node / Express','Backend','Mobilizer records system'],
+  ['mysql','MySQL','Databases','Bean There configuration'],
+  ['sqlite','SQLite','Databases','aiPHeed, Mobilizer'],
+  [null,'Playwright','Testing','Accur8 internship scripts; Mobilizer E2E tests','PW'],
+  ['pytest','pytest','Testing','aiPHeed: 329 backend integration tests'],
+  [null,'API testing','Testing','API mocking and auth testing at Accur8','API'],
+  [null,'LightGBM','ML','aiPHeed forecasting model','LGB'],
+  [null,'SHAP','ML','Per-forecast explanations in aiPHeed','SHAP'],
+  ['pytorch','PyTorch','ML','VeriFeed ResNeXt-50 + LSTM training'],
+  ['opencv','OpenCV','ML','VeriFeed frame extraction and face crops'],
+  ['pandas','pandas','ML','aiPHeed data pipelines'],
+  ['scikitlearn','scikit-learn','ML','aiPHeed evaluation'],
+  [null,'NLP','ML','XLM-RoBERTa zero-shot scoring of news in aiPHeed','NLP'],
+  ['git','Git & GitHub','Tools','Version control on every project'],
+  ['docker','Docker','Tools','aiPHeed backend container'],
+  ['vercel','Vercel','Tools','All four live front ends'],
+  ['render','Render','Tools','aiPHeed API hosting'],
+  ['railway','Railway','Tools','VeriFeed API hosting'],
+  ['figma','Figma','Tools','Lauviah hackathon prototype'],
+];
+const CATS = ['All','Languages','Frontend','Backend','Databases','Testing','ML','Tools'];
+const RINGS = [{f:.42, dur:70, items:SK.slice(0, 9)}, {f:.66, dur:95, items:SK.slice(9, 21), r2:1}, {f:.9, dur:130, items:SK.slice(21)}];
+const orbit = $('#orbit'), info = $('#info');
+RINGS.forEach(R => {
+  const ring = document.createElement('div');
+  ring.className = 'ring' + (R.r2 ? ' r2' : ''); ring.style.setProperty('--dur', R.dur + 's');
+  ring.style.width = ring.style.height = (R.f * 100) + '%';
+  ring.innerHTML = R.items.map(([ic, n, c, w, mono], k) => {
+    const a = k / R.items.length * Math.PI * 2 - Math.PI / 2;
+    return `<button class="sk" type="button" data-cat="${c}" data-name="${esc(n)}" data-where="${esc(w)}" aria-label="${esc(n)}: ${esc(w)}" style="left:${50 + 50 * Math.cos(a)}%;top:${50 + 50 * Math.sin(a)}%;--dur:${R.dur}s"><span>${ic ? ICON(ic) : `<i>${esc(mono)}</i>`}</span></button>`;
+  }).join('');
+  orbit.appendChild(ring);
+});
+const cats = $('#cats');
+cats.innerHTML = CATS.map((c, i) => `<button type="button" aria-pressed="${i === 0}">${c === 'ML' ? 'ML & Data' : c}</button>`).join('');
+let curCat = 'All';
+function setCat(c) {
+  curCat = c;
+  $$('button', cats).forEach((b, i) => b.setAttribute('aria-pressed', CATS[i] === c));
+  orbit.classList.toggle('filtering', c !== 'All');
+  $$('.sk', orbit).forEach(s => s.classList.toggle('hot', c !== 'All' && s.dataset.cat === c));
+  if (c === 'All') info.innerHTML = `<strong>${SK.length} skills, all used in real projects</strong><p>Hover or tap any skill to see where I used it.</p>`;
+  else { const list = SK.filter(s => s[2] === c); info.innerHTML = `<strong>${esc(c === 'ML' ? 'ML & Data' : c)}</strong><div class="list">${list.map(s => `<span>${esc(s[1])}</span>`).join('')}</div>`; }
+}
+cats.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCat(CATS[$$('button', cats).indexOf(b)]); });
+const showSkill = s => { info.innerHTML = `<strong>${esc(s.dataset.name)}</strong><p>${esc(s.dataset.where)}</p>`; };
+orbit.addEventListener('pointerover', e => { const s = e.target.closest('.sk'); if (s) showSkill(s); });
+orbit.addEventListener('focusin', e => { const s = e.target.closest('.sk'); if (s) showSkill(s); });
+orbit.addEventListener('click', e => { const s = e.target.closest('.sk'); if (s) showSkill(s); });
+orbit.addEventListener('pointerleave', () => setCat(curCat));
+setCat('All');
+
+/* ---------- Nav ---------- */
+const top = $('#top'), nav = $('#nav'), pill = $('.pill', nav), menuBtn = $('.menu-btn');
 const links = $$('a[href^="#"]', nav);
-const secs = links.map(a => $(a.getAttribute('href')));
-function moveInd(a) {
-  if (!a) { ind.style.opacity = 0; return; }
-  ind.style.opacity = 1; ind.style.left = a.offsetLeft + 12 + 'px'; ind.style.width = a.offsetWidth - 24 + 'px';
-}
-let active = null;
-const spy = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) active = e.target.id; });
-  links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + active));
-  moveInd(links.find(a => a.getAttribute('href') === '#' + active));
-}, {rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s => s && spy.observe(s));
-const heroSpy = new IntersectionObserver(([e]) => { if (e.isIntersecting) { active = null; links.forEach(a => a.setAttribute('aria-current', false)); moveInd(null); } }, {rootMargin:'-45% 0px -50% 0px'});
-heroSpy.observe($('#home'));
-function setMenu(open) {
-  nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-}
+function movePill(a) { if (!a) { pill.style.opacity = 0; return; } pill.style.opacity = 1; pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; }
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = e.target.id === 'team' ? 'skills' : e.target.id;
+  links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id));
+  movePill(links.find(a => a.getAttribute('href') === '#' + id));
+}), {rootMargin: '-45% 0px -50% 0px'});
+['home','about','projects','skills','team','journey','contact'].forEach(id => spy.observe($('#' + id)));
+function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-const toTop = $('#toTop');
-addEventListener('scroll', () => { const y = scrollY; top.classList.toggle('scrolled', y > 8); toTop.classList.toggle('show', y > 900); }, {passive:true});
-toTop.addEventListener('click', () => { scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); $('.mark').focus({preventScroll:true}); });
-addEventListener('resize', () => moveInd(links.find(a => a.getAttribute('aria-current') === 'true')));
+const prog = $('#progress'), toTop = $('#toTop');
+addEventListener('scroll', () => {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  top.classList.toggle('scrolled', y > 10); toTop.classList.toggle('show', y > 900);
+  prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+}, {passive: true});
+toTop.addEventListener('click', () => { scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}); $('.mark').focus({preventScroll: true}); });
+addEventListener('resize', () => movePill(links.find(a => a.getAttribute('aria-current') === 'true')));
 
-/* ---------- Reveal + bars ---------- */
-const rv = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in'); rv.unobserve(e.target);
-  $$('[data-w]', e.target).forEach(b => b.style.width = b.dataset.w + '%');
-}), {rootMargin:'0px 0px -8% 0px'});
-$$('.rv').forEach(el => rv.observe(el));
+/* ---------- Cursor + magnetic ---------- */
+if (fine && !reduce) {
+  const dot = $('.cur'), ring = $('.cur-ring'); let rx = 0, ry = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px)`; document.body.classList.add('has-cursor'); }, {passive: true});
+  document.addEventListener('pointerleave', () => document.body.classList.remove('has-cursor'));
+  (function loop() { rx += (tx - rx) * .18; ry += (ty - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+  document.addEventListener('pointerover', e => ring.classList.toggle('big', !!e.target.closest('a,button,[role=tab]')));
+  $$('.mag').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--mx', (e.clientX - r.left - r.width / 2) * .25 + 'px'); b.style.setProperty('--my', (e.clientY - r.top - r.height / 2) * .35 + 'px'); });
+    b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+}
 
-/* ---------- Galleries ---------- */
-$$('[data-gallery]').forEach(g => {
-  const track = $('.shots', g), prev = $('[data-prev]', g), next = $('[data-next]', g);
-  if (!track || !prev) return;
-  const items = $$('.shot', track);
-  const idx = () => Math.round(track.scrollLeft / (items[0].offsetWidth + 14));
-  const go = d => { const i = Math.max(0, Math.min(items.length - 1, idx() + d)); track.scrollTo({left: items[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth'}); };
-  const upd = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
-  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-  track.addEventListener('scroll', upd, {passive:true});
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-  const galRO = new ResizeObserver(upd); galRO.observe(track);
-});
-
-/* ---------- Lightbox ---------- */
-const lb = $('#lb'), lbImg = $('#lb-img'), lbCap = $('#lb-cap');
-let opener = null;
-document.addEventListener('click', e => {
-  const b = e.target.closest('[data-full]'); if (!b) return;
-  opener = b; const img = $('img', b);
-  lbImg.src = b.dataset.full; lbImg.alt = img.alt; lbCap.textContent = b.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
-  if (lb.showModal) lb.showModal(); else window.open(b.dataset.full, '_blank');
-});
-$('#lb-close').addEventListener('click', () => lb.close());
-lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-lb.addEventListener('close', () => opener?.focus());
+/* ---------- Reveal ---------- */
+const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = (el.closest('.why,.journey') ? (i % 4) * 90 : 0) + 'ms'; rv.observe(el); });
 
 /* ---------- Contact ---------- */
-const toast = $('#toast');
-let tt;
-function say(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2400); }
+const toast = $('#toast'); let tt;
+const say = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 2400); };
 $('#copy').addEventListener('click', async () => {
   const email = $('#email').textContent.trim();
-  try { await navigator.clipboard.writeText(email); say('Email address copied'); $('#copy').textContent = 'Copied'; setTimeout(() => $('#copy').textContent = 'Copy', 2000); }
+  try { await navigator.clipboard.writeText(email); say('Email copied to clipboard'); $('#copy').textContent = 'Copied ✓'; setTimeout(() => $('#copy').textContent = 'Copy', 2000); }
   catch { const r = document.createRange(); r.selectNodeContents($('#email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); say('Press Ctrl+C or ⌘C to copy'); }
 });
 $('#year').textContent = new Date().getFullYear();

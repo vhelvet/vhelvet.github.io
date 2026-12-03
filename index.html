@@ -4,332 +4,189 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Angel Vhea Melindo · Software Engineer</title>
-<meta name="description" content="Angel Vhea Melindo is a Computer Science (Intelligent Systems) student at De La Salle University – Dasmariñas who builds machine-learning-backed web applications and the automated tests behind them. Projects: aiPHeed, VeriFeed, Bean There, NieR: Automata.">
+<meta name="description" content="Angel Vhea Melindo, a Computer Science (Intelligent Systems) student at DLSU-Dasmariñas, builds ML-powered web apps and the automated tests behind them. Projects: aiPHeed, VeriFeed, Bean There, NieR: Automata.">
 <meta name="author" content="Angel Vhea P. Melindo">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://vhelvet.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Angel Vhea Melindo · Software Engineer">
-<meta property="og:description" content="ML-backed web applications and the tests that keep them reliable: food-insecurity forecasting, deepfake detection, and more.">
+<meta property="og:description" content="ML-powered web apps and the automated tests that keep them reliable.">
 <meta property="og:url" content="https://vhelvet.github.io/">
 <meta property="og:image" content="https://vhelvet.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10191e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#12060f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="artifact-thumbnail" href="assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Sora:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/img/aip-map-1600.webp">
 <script>document.documentElement.classList.remove('no-js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Angel Vhea P. Melindo","jobTitle":"Computer Science Student, Intelligent Systems","alumniOf":"De La Salle University – Dasmariñas","url":"https://vhelvet.github.io/","sameAs":["https://github.com/vhelvet","https://www.linkedin.com/in/angelvheamelindo/"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div><div class="cur-ring" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="mark" href="#home" aria-label="Angel Vhea Melindo, back to top"><i aria-hidden="true">AV</i>Angel Vhea Melindo</a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+    <a class="mark" href="#home" aria-label="Angel Vhea Melindo, back to top"><i aria-hidden="true">AV</i>Angel Melindo</a>
     <nav class="nav" id="nav" aria-label="Primary">
+      <span class="pill" aria-hidden="true"></span>
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
-      <a class="btn small primary" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
-      <span class="ind" aria-hidden="true"></span>
+      <a class="btn small fill mob" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
     </nav>
+    <a class="btn small ghost cta-top" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Résumé <span class="ar" aria-hidden="true">↗</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
 <main id="main">
 <!-- HERO -->
 <section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker"><b aria-hidden="true"></b>Computer Science, Intelligent Systems · DLSU – Dasmariñas</p>
-        <h1 id="hero-title">Angel Vhea Melindo builds software, <em>then tests it</em> until it holds.</h1>
-        <p class="lede">I build machine-learning-backed web applications, from a food-insecurity forecasting system to a deepfake-detection browser extension, and write the automated tests behind them. <span>I'm looking for an entry-level QA automation or software engineering role.</span></p>
-        <div class="actions">
-          <a class="btn primary" href="#projects">Explore my projects <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="#contact">Contact me</a>
-          <a class="btn" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Download résumé</a>
-        </div>
-        <p class="facts"><span><strong>3.83</strong> / 4.0 GPA</span><span><strong>Dean's Lister</strong> (1st Honor)</span><span><strong>240 h</strong> QA automation internship</span><span>Graduating <strong>June 2027</strong></span></p>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello"><b aria-hidden="true"></b>Open to entry-level roles · Cavite, PH</p>
+      <h1 id="hero-title"><span class="line"><span>Angel Vhea</span></span><span class="line"><span><em class="a">Melindo</em></span></span></h1>
+      <p class="role">I build <span class="rot" id="rot">ML-powered web apps</span><span class="sr"> machine-learning web apps, automated test suites and full-stack systems</span></p>
+      <p class="sub">Computer Science student in Intelligent Systems, Dean's Lister, and former QA automation intern.</p>
+      <div class="actions">
+        <a class="btn fill mag" href="#projects">See my work <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn ghost mag" href="#contact">Contact me</a>
+        <a class="btn ghost mag" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Screenshots of Angel's projects">
+      <div class="card c3" data-depth="14"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/vf-verdict-1600.webp" width="466" height="558" alt="VeriFeed verdict panel showing Deepfake Detected at 98% confidence"></div>
+      <div class="card c1" data-depth="26"><div class="bar"><i></i><i></i><i></i><span>aipheed.vercel.app</span></div><img src="assets/img/aip-map-1600.webp" width="1600" height="956" alt="aiPHeed dashboard with the CALABARZON risk map"></div>
+      <div class="card c2" data-depth="40"><div class="bar"><i></i><i></i><i></i><span>nier-automata-theory.vercel.app</span></div><img src="assets/img/at-dfa-800.webp" width="800" height="494" alt="NieR: Automata DFA simulator mid-run"></div>
+      <div class="badge b1" data-depth="55"><div><strong>86.1%</strong>forecast accuracy</div></div>
+      <div class="badge b2" data-depth="60"><div><strong>329</strong>integration tests</div></div>
+    </div>
+  </div>
+  <span class="scroll-hint" aria-hidden="true"></span>
+</section>
 
-      <figure class="machine" aria-labelledby="m-title" style="margin:0">
-        <div class="machine-head">
-          <span><strong id="m-title">How I work, as a state machine</strong></span>
-          <span id="m-state" aria-live="polite">Select a state or press Run</span>
-        </div>
-        <div class="fig" id="fig"><svg id="svg" role="group" aria-label="State diagram: question, data, model, build, test, ship. A failed test loops back to build."></svg></div>
-        <div class="tape" id="tape" aria-hidden="true"></div>
-        <div class="machine-foot">
-          <div class="caption" id="caption"><b>Every project starts with a question</b>Press Run to read the input tape, or pick any state to see where it shows up in my work.</div>
-          <div class="ctrls">
-            <button id="run" type="button">Run</button>
-            <button id="step" type="button" aria-label="Step one symbol">Step</button>
-            <button id="reset" type="button" aria-label="Reset the machine">↺</button>
-          </div>
-        </div>
-      </figure>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- ABOUT -->
+<section class="light pad" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="rv">
+      <p class="eyebrow">About me</p>
+      <h2 id="about-title">I like software I can <em class="a">prove</em> works.</h2>
+      <p>I'm a fourth-year Computer Science student at De La Salle University – Dasmariñas. I build the model, the API and the interface, then write the tests that keep them honest.</p>
+      <div class="chips-row"><span class="pill2"><i></i>BS CS – Intelligent Systems</span><span class="pill2"><i></i>Graduating June 2027</span><span class="pill2"><i></i>Imus City, Cavite</span></div>
+    </div>
+    <div class="stats rv" aria-label="Highlights">
+      <div class="stat"><strong data-count="3.83" data-dec="2">3.83</strong><span>GPA out of 4.0 · Dean's Lister, 1st Honor</span></div>
+      <div class="stat"><strong data-count="240" data-suffix=" h">240 h</strong><span>QA automation internship at Accur8</span></div>
+      <div class="stat"><strong data-count="86.1" data-dec="1" data-suffix="%">86.1%</strong><span>aiPHeed forecast accuracy, 1 quarter ahead</span></div>
+      <div class="stat"><strong data-count="450" data-suffix="+">450+</strong><span>commits I authored on aiPHeed</span></div>
+      <div class="stat wide"><strong data-count="4">4</strong><span>live projects, including a browser extension published on the Chrome Web Store and Edge Add-ons</span></div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="band" id="about" aria-labelledby="about-title">
+<!-- PROJECTS -->
+<section class="projects pad" id="projects" aria-labelledby="projects-title">
+  <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 id="about-title" class="rv">An engineer who wants proof that it works.</h2>
-    <div class="about">
-      <div class="about-text rv">
-        <p>I'm a fourth-year Computer Science student at De La Salle University – Dasmariñas, specialising in Intelligent Systems. My coursework spans machine learning, NLP, computer vision, automata theory, algorithms and software engineering, and most of what I learn ends up in something I build.</p>
-        <p>My thesis team's project, aiPHeed, forecasts food-insecurity risk across the five CALABARZON provinces. I worked on the model, its evaluation and the FastAPI backend. Before that I trained a deepfake detector for VeriFeed, a browser extension now published on the Chrome Web Store and Microsoft Edge Add-ons, and built the backend for Bean There, a café directory.</p>
-        <p>My QA automation internship at Accur8 Enterprise Solutions turned a habit into a discipline: write the Playwright script, mock the API, test authentication, document the case and report the bug. I like work that can be measured, whether that's a forecast scored against a baseline or a test suite that passes.</p>
-        <p>I'm looking to join a team where I can grow as a QA automation or software engineer and help ship software that people rely on.</p>
+    <div class="head rv">
+      <div><p class="eyebrow on-dark">Featured work</p><h2 id="projects-title">Four live systems</h2></div>
+      <p>Pick a project to preview it. Open the case study for the full story.</p>
+    </div>
+    <div class="show rv">
+      <div class="pinfo">
+        <div class="plist" role="tablist" aria-label="Projects" id="plist"></div>
+        <div class="pdetail" id="pdetail" aria-live="polite"></div>
       </div>
-      <dl class="ledger rv">
-        <div><dt>Degree</dt><dd>BS Computer Science – Intelligent Systems</dd></div>
-        <div><dt>University</dt><dd>De La Salle University – Dasmariñas</dd></div>
-        <div><dt>Standing</dt><dd>GPA 3.83 / 4.0 · Dean's Lister (1st Honor)</dd></div>
-        <div><dt>Graduation</dt><dd>Expected June 2027</dd></div>
-        <div><dt>Internship</dt><dd>QA Automation Engineering Intern, Accur8 · 240 hours</dd></div>
-        <div><dt>Based in</dt><dd>Imus City, Cavite, Philippines</dd></div>
-        <div><dt>Interests</dt><dd>Backend architecture, intelligent systems, QA automation, web and mobile development</dd></div>
-      </dl>
+      <div class="frame-wrap">
+        <div class="frame" id="frame">
+          <div class="bar"><i></i><i></i><i></i><span class="url" id="purl"></span></div>
+          <div class="screen" id="screen"></div>
+        </div>
+        <div class="dots" id="dots" role="group" aria-label="Screenshots"></div>
+        <p class="capline" id="capline"></p>
+      </div>
+    </div>
+
+    <h3 class="more-h rv">More work</h3>
+    <div class="more rv">
+      <article class="mcard"><p class="m">Full-stack · Private repo · 2026</p><h3>Mobilizer</h3><p>Church records system in Node/Express and React with passkey and 2FA sign-in, plus Playwright end-to-end tests. Built with an AI pair programmer.</p></article>
+      <article class="mcard"><p class="m">UI/UX · Hackathon · 2024</p><h3>Lauviah</h3><p>Student-wellbeing app prototype. I designed the Interactive Tools and Podcast sections.</p><a href="https://www.figma.com/design/xc72c7LNLEWKeqxomelt9x/HAUD_Web?node-id=0-1&amp;p=f" target="_blank" rel="noopener">View in Figma ↗<span class="sr"> (opens in a new tab)</span></a></article>
+      <article class="mcard"><p class="m">Frontend · 2024</p><h3>SpedHub</h3><p>Accessible Bootstrap dashboards that let teachers track special-education students' progress.</p></article>
     </div>
   </div>
 </section>
 
 <!-- SKILLS -->
-<section class="band" id="skills" aria-labelledby="skills-title">
-  <div class="wrap">
-    <div class="skills-head">
-      <h2 id="skills-title" class="rv">Skills, with the work behind them</h2>
-      <p class="lede rv" style="margin:0;max-width:44ch">Every skill here comes from my résumé or my repositories. Each one says where I used it.</p>
+<section class="light pad" id="skills" aria-labelledby="skills-title">
+  <div class="wrap skills-grid">
+    <div class="rv">
+      <p class="eyebrow">Toolkit</p>
+      <h2 id="skills-title">Skills in <em class="a">orbit</em></h2>
+      <div class="cats" id="cats" role="group" aria-label="Filter skills by category"></div>
+      <div class="info" id="info" aria-live="polite"><strong>Hover any skill</strong><p>Each one shows where I used it.</p></div>
     </div>
-    <div class="tabs" role="tablist" aria-label="Skill categories" id="tabs"></div>
-    <div id="panels"></div>
+    <div class="orbit rv" id="orbit"><div class="core" aria-hidden="true">Angel's<br>stack</div></div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section class="band" id="projects" aria-labelledby="projects-title">
+<!-- WHY -->
+<section class="white pad" id="team" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="proj-intro">
-      <h2 id="projects-title" class="rv">Featured projects</h2>
-      <p class="lede rv" style="margin:0">Four live systems, each built by a team. Each case study separates what I built from what the team built. All screenshots come from the real applications.</p>
-    </div>
-
-    <!-- aiPHeed -->
-    <article class="case flag rv" id="aipheed" aria-labelledby="aip-t">
-      <div class="case-head">
-        <div>
-          <p class="meta"><span>Flagship · Undergraduate thesis</span><span>Geospatial ML forecasting</span><span>Apr–Dec 2026</span></p>
-          <h3 id="aip-t">aiPHeed</h3>
-          <p class="sum">A geospatial system that forecasts food-insecurity risk for the five CALABARZON provinces one and two quarters ahead, and explains each forecast.</p>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://aipheed.vercel.app/" target="_blank" rel="noopener">Live website <span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="btn" href="https://github.com/vhelvet/aiPHeed" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code<span class="sr"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-
-      <div class="metrics" role="list">
-        <div class="metric" role="listitem"><strong class="hi">86.1%</strong><span>accuracy one quarter ahead (AUC 0.898)</span></div>
-        <div class="metric" role="listitem"><strong class="hi">84.7%</strong><span>accuracy two quarters ahead (AUC 0.899)</span></div>
-        <div class="metric" role="listitem"><strong>62.5%</strong><span>persistence baseline it was tested against</span></div>
-      </div>
-
-      <div class="gallery" data-gallery>
-        <div class="shots" tabindex="0" aria-label="aiPHeed screenshots, scroll sideways">
-          <figure class="shot"><button type="button" data-full="assets/img/aip-map-1600.webp"><img src="assets/img/aip-map-1600.webp" srcset="assets/img/aip-map-800.webp 800w, assets/img/aip-map-1600.webp 1600w" sizes="(max-width:700px) 90vw, 980px" width="1600" height="956" alt="aiPHeed dashboard: CALABARZON map coloured by forecast risk level, with the regional forecast index and a province ranking"></button><figcaption>Risk map with the regional forecast index and province ranking</figcaption></figure>
-          <figure class="shot"><button type="button" data-full="assets/img/aip-shap-1600.webp"><img src="assets/img/aip-shap-1600.webp" srcset="assets/img/aip-shap-800.webp 800w, assets/img/aip-shap-1600.webp 1600w" sizes="(max-width:700px) 90vw, 980px" width="1600" height="956" loading="lazy" alt="SHAP explainability chart showing which factor groups raised Quezon's forecast"></button><figcaption>SHAP driver groups behind a province's forecast</figcaption></figure>
-          <figure class="shot"><button type="button" data-full="assets/img/aip-news-1600.webp"><img src="assets/img/aip-news-1600.webp" srcset="assets/img/aip-news-800.webp 800w, assets/img/aip-news-1600.webp 1600w" sizes="(max-width:700px) 90vw, 980px" width="1600" height="956" loading="lazy" alt="Province view for Quezon with city and municipality priority ranking and analysed news articles"></button><figcaption>Province detail with a ranking of municipalities and news shown as context</figcaption></figure>
-          <figure class="shot"><button type="button" data-full="assets/img/aip-trend-1600.webp"><img src="assets/img/aip-trend-1600.webp" srcset="assets/img/aip-trend-800.webp 800w, assets/img/aip-trend-1600.webp 1600w" sizes="(max-width:700px) 90vw, 980px" width="1600" height="956" loading="lazy" alt="Line chart of province risk level trends across quarters"></button><figcaption>Risk trend by province over time</figcaption></figure>
-          <figure class="shot"><button type="button" data-full="assets/img/aip-landing-1600.webp"><img src="assets/img/aip-landing-1600.webp" srcset="assets/img/aip-landing-800.webp 800w, assets/img/aip-landing-1600.webp 1600w" sizes="(max-width:700px) 90vw, 980px" width="1600" height="956" loading="lazy" alt="aiPHeed landing page: Food Insecurity Risk Forecasting System for Region IV-A"></button><figcaption>Landing page</figcaption></figure>
-        </div>
-        <div class="gal-nav"><button type="button" data-prev aria-label="Previous screenshot">←</button><button type="button" data-next aria-label="Next screenshot">→</button></div>
-      </div>
-
-      <div class="cols">
-        <div><h4>Problem</h4><p>Planning staff at the Department of Agriculture's Region IV-A office need advance warning of where food insecurity may rise. Provincial survey results arrive about six quarters after fieldwork, too late to plan from.</p></div>
-        <div><h4>Solution</h4><p>A small, strongly regularised LightGBM model (FINAL, RATE + MIND) starts from each province's latest FNRI survey level and forecasts how it changes, using only data published before each issue date. A dashboard maps the result with a 90% range and the factors behind it.</p></div>
-        <div><h4>Key features</h4><ul><li>Province risk map, one and two quarters ahead</li><li>SHAP contributions for every forecast</li><li>Filipino and English news scored with a multilingual XLM-RoBERTa zero-shot model, shown as context</li><li>Priority ranking of 142 cities and municipalities</li><li>Downloadable PDF reports</li></ul></div>
-        <div><h4>Results</h4>
-          <div class="bars" data-bars>
-            <div class="bar"><span>1 quarter ahead</span><i><b data-w="86.1"></b></i><em>86.1%</em></div>
-            <div class="bar"><span>2 quarters ahead</span><i><b data-w="84.7"></b></i><em>84.7%</em></div>
-            <div class="bar base"><span>Persistence baseline</span><i><b data-w="62.5"></b></i><em>62.5%</em></div>
-          </div>
-          <p class="note" style="margin-top:10px">Walk-forward evaluation on 72 provincial forecasts per lead time. Forecasts are model estimates, not measured food-insecurity rates or official statistics.</p>
-        </div>
-        <div><h4>Technologies</h4><ul class="chips"><li>Python</li><li>LightGBM</li><li>SHAP</li><li>pandas</li><li>scikit-learn</li><li>XLM-RoBERTa</li><li>FastAPI</li><li>SQLite</li><li>pytest</li><li>React 18</li><li>TypeScript</li><li>Leaflet</li><li>Recharts</li><li>Tailwind CSS</li><li>Docker</li><li>Render</li><li>Vercel</li></ul></div>
-        <div><h4>Architecture</h4><p>Python pipelines build the features and train the model. A FastAPI service serves forecasts, explanations, news and reports to a React + TypeScript dashboard. The backend runs on Render and the frontend on Vercel.</p></div>
-      </div>
-      <div class="contrib"><h4>My contribution</h4><p>I led the machine-learning and backend work: the forecasting model, its walk-forward evaluation and the FastAPI API, covered by 329 backend integration tests. I authored more than 450 of the project's 650+ commits. Team: Princess Gwenn Destura, Christina Esico and me.</p></div>
-    </article>
-
-    <!-- VeriFeed -->
-    <article class="case rv" id="verifeed" aria-labelledby="vf-t">
-      <div class="case-head">
-        <div>
-          <p class="meta"><span>Published browser extension</span><span>Computer vision · Deepfake detection</span><span>Dec 2025</span></p>
-          <h3 id="vf-t">VeriFeed</h3>
-          <p class="sum">A Chrome and Edge extension that checks Facebook videos for facial manipulation and shows a verdict in the feed.</p>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://verifeed.vercel.app/" target="_blank" rel="noopener">Live website <span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="btn" href="https://github.com/vhelvet/verifeed" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code<span class="sr"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-      <div class="split">
-        <div class="gallery">
-          <div class="duo">
-            <figure class="shot"><button type="button" data-full="assets/img/vf-home-1600.webp"><img src="assets/img/vf-home-1600.webp" srcset="assets/img/vf-home-800.webp 800w, assets/img/vf-home-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 520px" width="1440" height="900" loading="lazy" alt="VeriFeed website hero: Detect deepfakes with ease"></button><figcaption>Project website</figcaption></figure>
-            <figure class="shot"><button type="button" data-full="assets/img/vf-verdict-1600.webp"><img class="tall" src="assets/img/vf-verdict-1600.webp" width="466" height="558" loading="lazy" alt="VeriFeed extension result panel: Deepfake Detected, 98% overall confidence, 60 frames analysed"></button><figcaption>Extension verdict panel</figcaption></figure>
-          </div>
-          <div class="stack-shots" style="margin-top:14px">
-            <figure class="shot"><button type="button" data-full="assets/img/vf-install-1600.webp"><img src="assets/img/vf-install-1600.webp" srcset="assets/img/vf-install-800.webp 800w, assets/img/vf-install-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 680px" width="1440" height="900" loading="lazy" alt="VeriFeed install section with links to Microsoft Edge Add-ons and Chrome Web Store"></button><figcaption>Install section: Chrome Web Store and Edge Add-ons</figcaption></figure>
-          </div>
-        </div>
-        <div>
-          <div class="cols" style="grid-template-columns:minmax(0,1fr)">
-            <div><h4>Problem</h4><p>Manipulated videos spread through social feeds faster than people can check them, and most viewers have no simple way to check.</p></div>
-            <div><h4>Solution</h4><p>A content script adds detection to Facebook videos. A Flask API crops faces from sampled frames and scores them with a ResNeXt-50 + LSTM model, and the extension shows an authentic/manipulated confidence.</p></div>
-            <div><h4>Key features</h4><ul><li>In-feed scanning on Facebook</li><li>Frame-level face analysis with confidence scores</li><li>Accounts with JWT auth, OTP email verification and 2FA on the web platform</li><li>Published on the Chrome Web Store and Edge Add-ons</li></ul></div>
-            <div><h4>Technologies</h4><ul class="chips"><li>PyTorch</li><li>ResNeXt-50 + LSTM</li><li>OpenCV</li><li>face_recognition</li><li>Flask</li><li>Django REST</li><li>JWT</li><li>Chrome Extension MV3</li><li>Vue 3</li><li>Railway</li></ul></div>
-          </div>
-          <div class="contrib" style="margin-top:22px"><h4>My contribution</h4><p>I trained the detection models, built the extension UI and the in-page Facebook content script, and fixed issues in the deployed detection API. Team capstone with Princess Gwenn Destura and Christina Esico. The project builds on an open-source deepfake-detection project (GPL-3.0).</p></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Bean There -->
-    <article class="case rv" id="bean-there" aria-labelledby="bt-t">
-      <div class="case-head">
-        <div>
-          <p class="meta"><span>Full-stack web app</span><span>Local discovery</span><span>May 2025</span></p>
-          <h3 id="bt-t">Bean There</h3>
-          <p class="sum">A café directory for Dasmariñas, Cavite, where people find local coffee shops by price, location and opening hours and leave reviews.</p>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://bean-there-cd.vercel.app/" target="_blank" rel="noopener">Live website <span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="btn" href="https://github.com/vhelvet/bean-there" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code<span class="sr"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-      <div class="split rev">
-        <div>
-          <div class="cols" style="grid-template-columns:minmax(0,1fr)">
-            <div><h4>Target users and problem</h4><p>Students and residents who want to discover and support small local cafés that rarely show up well on big platforms.</p></div>
-            <div><h4>Solution and UX</h4><p>A warm, coffee-toned interface: browse the directory, open a café's page and filter by what matters. Reviews update each café's rating automatically, and favourites keep a personal shortlist.</p></div>
-            <div><h4>Key features</h4><ul><li>Search, with an "open at" filter that handles midnight closing times</li><li>Reviews with automatic rating recalculation</li><li>Favourites, accounts and password reset</li><li>Author-only review edits; staff-only café management</li></ul></div>
-            <div><h4>Technologies</h4><ul class="chips"><li>Django REST Framework</li><li>MySQL / SQLite</li><li>Vue 3</li><li>Vite</li><li>Pinia</li><li>Tailwind CSS</li><li>Vercel</li></ul></div>
-          </div>
-          <div class="contrib" style="margin-top:22px"><h4>My contribution</h4><p>I designed the SQL schema and built the Django REST API for search, filters, reviews and favourites, covered by API tests, and I contributed to the Vue 3 frontend. Team project with Christina Esico and Criselda.</p></div>
-        </div>
-        <div class="gallery" data-gallery>
-          <div class="shots" tabindex="0" aria-label="Bean There screenshots, scroll sideways">
-            <figure class="shot" style="flex-basis:100%"><button type="button" data-full="assets/img/bt-home-1600.webp"><img src="assets/img/bt-home-1600.webp" srcset="assets/img/bt-home-800.webp 800w, assets/img/bt-home-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 680px" width="1440" height="900" loading="lazy" alt="Bean There home page: Welcome to Bean There"></button><figcaption>Home</figcaption></figure>
-            <figure class="shot" style="flex-basis:100%"><button type="button" data-full="assets/img/bt-directory-1600.webp"><img src="assets/img/bt-directory-1600.webp" srcset="assets/img/bt-directory-800.webp 800w, assets/img/bt-directory-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 680px" width="1440" height="900" loading="lazy" alt="Bean There café directory with café cards and Visit Now buttons"></button><figcaption>Café directory</figcaption></figure>
-            <figure class="shot" style="flex-basis:100%"><button type="button" data-full="assets/img/bt-cafe-1600.webp"><img src="assets/img/bt-cafe-1600.webp" srcset="assets/img/bt-cafe-800.webp 800w, assets/img/bt-cafe-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 680px" width="1440" height="900" loading="lazy" alt="Bean There café page for Tinatangi Café with a favourite button"></button><figcaption>Café page with favourites</figcaption></figure>
-            <figure class="shot" style="flex-basis:100%"><button type="button" data-full="assets/img/bt-about-1600.webp"><img src="assets/img/bt-about-1600.webp" srcset="assets/img/bt-about-800.webp 800w, assets/img/bt-about-1600.webp 1440w" sizes="(max-width:1020px) 90vw, 680px" width="1440" height="900" loading="lazy" alt="Bean There about section and community feedback ratings"></button><figcaption>About and community feedback</figcaption></figure>
-          </div>
-          <div class="gal-nav"><button type="button" data-prev aria-label="Previous screenshot">←</button><button type="button" data-next aria-label="Next screenshot">→</button></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- NieR -->
-    <article class="case nier rv" id="nier" aria-labelledby="at-t">
-      <div class="case-head">
-        <div>
-          <p class="meta"><span>Interactive simulator</span><span>Automata theory · Visualization</span><span>May 2026</span></p>
-          <h3 id="at-t">NieR: Automata</h3>
-          <p class="sum">An interactive simulator for regular expressions that draws each one as a DFA, a context-free grammar and a pushdown automaton, then animates test strings through it.</p>
-        </div>
-        <div class="links">
-          <a class="btn primary" href="https://nier-automata-theory.vercel.app/" target="_blank" rel="noopener">Live website <span class="arrow" aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
-          <a class="btn" href="https://github.com/vhelvet/NieR-Automata" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code<span class="sr"> (opens in a new tab)</span></a>
-        </div>
-      </div>
-      <div class="split">
-        <div class="stack-shots">
-          <figure class="shot"><button type="button" data-full="assets/img/at-dfa-1600.webp"><img src="assets/img/at-dfa-1600.webp" srcset="assets/img/at-dfa-800.webp 800w, assets/img/at-dfa-1600.webp 1600w" sizes="(max-width:1020px) 90vw, 680px" width="1600" height="989" loading="lazy" alt="DFA for Problem 1 drawn with D3: tape of input symbols, current state q3, and highlighted transitions"></button><figcaption>DFA with input tape, current state and live highlighted transitions</figcaption></figure>
-          <figure class="shot"><button type="button" data-full="assets/img/at-regex-1600.webp"><img src="assets/img/at-regex-1600.webp" style="aspect-ratio:1150/338" width="1150" height="338" loading="lazy" alt="Regular expression picker and five test-string inputs with Simulate buttons"></button><figcaption>Pick a regular expression, test up to five strings</figcaption></figure>
-        </div>
-        <div class="cols" style="grid-template-columns:minmax(0,1fr)">
-          <div><h4>Concept</h4><p>Built for Automata Theory and Formal Languages, it turns abstract machines into something you can watch run. A string is read symbol by symbol on a tape while the active state and transition light up.</p></div>
-          <div><h4>Key features</h4><ul><li>DFA, CFG and PDA views for two compound regular expressions</li><li>Step-by-step and auto-play simulation, including the empty string</li><li>Accept/reject verdicts for each test string</li><li>Dark mode and a user manual</li></ul></div>
-          <div><h4>Technologies</h4><ul class="chips"><li>Vue 3</li><li>D3.js</li><li>Vite</li><li>Vercel</li></ul></div>
-          <div class="contrib"><h4>My contribution</h4><p>I built the DFA simulation: animated step-by-step state transitions, run controls and the live computation state. I also derived and implemented the pushdown automaton for the compound binary expression. Team: Juan Carlos Laran, Lorenz Lie Leovonchiong, Marielle Joy Malla and me.</p></div>
-        </div>
-      </div>
-    </article>
-
-    <h3 class="rv" style="margin-top:clamp(40px,5vw,64px);font-size:clamp(24px,2.6vw,32px)">More work</h3>
-    <div class="more rv">
-      <article><h4>Mobilizer</h4><p class="m">Full-stack · Oct–Dec 2026 · Private repository</p><p>A church network records system built with Node/Express and React: passkey and TOTP sign-in, recovery codes, audit logs and live updates. It has 43 API tests and Playwright end-to-end tests, and I built it with an AI pair programmer.</p><p class="note">The code is private, so there is no public link.</p></article>
-      <article><h4>Lauviah</h4><p class="m">UI/UX design · Hackathon · Nov 2024</p><p>A student-wellbeing app designed for a mental-health hackathon. I designed the Interactive Tools and Podcast sections in Figma and delivered a web and mobile prototype.</p><p><a href="https://www.figma.com/design/xc72c7LNLEWKeqxomelt9x/HAUD_Web?node-id=0-1&amp;p=f" target="_blank" rel="noopener">View the Figma file ↗<span class="sr"> (opens in a new tab)</span></a></p></article>
-      <article><h4>SpedHub</h4><p class="m">Frontend and UI · Apr 2024</p><p>A special-education platform. I built an accessible Bootstrap interface with student-progress dashboards designed for non-technical users.</p></article>
+    <div class="head rv"><div><p class="eyebrow">Why work with me</p><h2 id="why-title">What I bring to a team</h2></div></div>
+    <div class="why">
+      <article class="wcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><h3>Quality first</h3><p>Playwright scripts, API mocking and <b>329 integration tests</b>.</p></article>
+      <article class="wcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><h3>Evidence over hype</h3><p>Results measured against a baseline: <b>86.1% vs 62.5%</b>.</p></article>
+      <article class="wcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><h3>End-to-end</h3><p>Model, API and interface, <b>deployed and live</b>.</p></article>
+      <article class="wcard rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg><h3>Team player</h3><p>Sprint work at Accur8; <b>led five teams</b> as a project manager.</p></article>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section class="band" id="experience" aria-labelledby="exp-title">
+<!-- JOURNEY -->
+<section class="light pad" id="journey" aria-labelledby="journey-title">
   <div class="wrap">
-    <h2 id="exp-title" class="rv">Experience and education</h2>
-    <div class="legend rv"><span class="lw">Work and internship</span><span class="le">Education</span><span>Leadership</span></div>
-    <ol class="timeline">
-      <li class="work rv"><span class="when">Jun–Jul 2026</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>QA Automation Engineering Intern <span class="tag w">Internship · 240 h</span></h3><p class="org">Accur8 Enterprise Solutions Inc.</p><ul><li>Wrote Playwright test scripts and ran integration tests, including API mocking and authentication testing.</li><li>Worked in sprint cycles, documenting test cases and reporting bugs for resolution.</li><li>Presented test results to the supervisor and led trainee status meetings in their absence.</li></ul></div></li>
-      <li class="rv"><span class="when">2026</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>Project Manager <span class="tag">Leadership</span></h3><p class="org">TB DOTS Community Service Learning Project</p><ul><li>Conceptualized the project and wrote its guidelines, phases, roles and multi-week work plan.</li><li>Oversaw five cross-functional teams (Research, Design, QA, Documentation, Community) through on-time delivery.</li></ul></div></li>
-      <li class="edu rv"><span class="when">Expected Jun 2027</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>BS Computer Science – Intelligent Systems <span class="tag">Education</span></h3><p class="org">De La Salle University – Dasmariñas · GPA 3.83 / 4.0 · Dean's Lister (1st Honor)</p><ul><li>Coursework: Machine Learning, NLP, Computer Vision, Empathic Computing, Human-Computer Interaction, Automata Theory and Formal Languages, Algorithms and Complexity, Software Engineering, Information Assurance, Application Development.</li></ul></div></li>
-      <li class="rv"><span class="when">2024–2025</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>School of Leaders 1 &amp; 2 <span class="tag">Leadership</span></h3><ul><li>Built discipline, accountability and public speaking through leadership training and mentoring.</li></ul></div></li>
-      <li class="work rv"><span class="when">Apr 2023</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>Work Immersion Trainee <span class="tag w">Work immersion</span></h3><p class="org">Torres Technology Center Corporation</p><ul><li>Gained industry exposure across business, engineering and management operations.</li></ul></div></li>
-      <li class="edu rv"><span class="when">2023</span><span class="dot" aria-hidden="true"></span><div class="body"><h3>Senior High School, STEM Strand <span class="tag">Education</span></h3><p class="org">Maranatha Christian Academy of Imus · GWA 96 · Graduated with High Honors</p><ul><li>Hosted the Senior High School STEM Science Fair.</li></ul></div></li>
+    <div class="head rv"><div><p class="eyebrow">Journey</p><h2 id="journey-title">Experience and education</h2></div></div>
+    <ol class="journey">
+      <li class="jitem rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>Jun–Jul 2026</time><h3>QA Automation Engineering Intern</h3><p>Accur8 Enterprise Solutions · Playwright tests, API mocking, auth testing, sprint bug reports</p><span class="t">Internship · 240 h</span></div></li>
+      <li class="jitem rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>2026</time><h3>Project Manager</h3><p>TB DOTS Community Service Learning Project · led five cross-functional teams</p><span class="t">Leadership</span></div></li>
+      <li class="jitem edu rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>Expected June 2027</time><h3>BS Computer Science – Intelligent Systems</h3><p>De La Salle University – Dasmariñas · GPA 3.83 · Dean's Lister (1st Honor)</p><span class="t">Education</span></div></li>
+      <li class="jitem rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>2024–2025</time><h3>School of Leaders 1 &amp; 2</h3><p>Leadership training, mentoring and public speaking</p><span class="t">Leadership</span></div></li>
+      <li class="jitem rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>Apr 2023</time><h3>Work Immersion Trainee</h3><p>Torres Technology Center Corporation · business, engineering and management operations</p><span class="t">Work immersion</span></div></li>
+      <li class="jitem edu rv"><span class="jdot" aria-hidden="true"></span><div class="jcard"><time>2023</time><h3>Senior High School, STEM</h3><p>Maranatha Christian Academy of Imus · GWA 96 · High Honors · Science Fair host</p><span class="t">Education</span></div></li>
     </ol>
-    <h3 class="rv" style="font-size:22px;margin:8px 0 14px">Certifications and hackathons</h3>
-    <div class="certs rv">
-      <div><strong>JavaScript Essentials 1</strong><span>Cisco Networking Academy · May 2025</span></div>
-      <div><strong>Hackathon Participant</strong><span>Software Championing Students' Well-being, DLSU-D · Nov 2024</span></div>
-      <div><strong>Hackathon Participant</strong><span>Young Software Engineers' Society – UP Los Baños · Apr 2024</span></div>
-      <div><strong>Java Programming I</strong><span>University of Helsinki · Jan 2024</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- STRENGTHS -->
-<section class="band" id="team" aria-labelledby="team-title">
-  <div class="wrap">
-    <h2 id="team-title" class="rv">What I bring to a team</h2>
-    <div class="strengths">
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div><h3>Quality built in</h3><p>I wrote Playwright scripts, API mocks and authentication tests during my internship. On aiPHeed, I wrote <b>329 backend integration tests</b>.</p></div></article>
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><div><h3>Measuring before claiming</h3><p>I evaluated aiPHeed walk-forward against a persistence baseline and reported every lead time, not just the best one: <b>86.1% vs. 62.5%</b> one quarter ahead.</p></div></article>
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><h3>End-to-end delivery</h3><p>I've shipped model, API and interface together: <b>FastAPI, Django REST and Flask</b> backends behind Vue and React front ends, deployed on Render, Railway and Vercel.</p></div></article>
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg><div><h3>Collaboration and leadership</h3><p>Every featured project was built by a team. I worked in sprints at Accur8 and <b>led five teams</b> as project manager of a community service project.</p></div></article>
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg><div><h3>Adaptable across the stack</h3><p>I've moved between <b>Python, TypeScript and JavaScript</b>, computer vision, forecasting and formal-language visualization as each project needed.</p></div></article>
-      <article class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/></svg><div><h3>Attention to detail</h3><p>I document test cases, report bugs for resolution, and state clearly what a system cannot claim. aiPHeed labels its forecasts as <b>estimates, not statistics</b>.</p></div></article>
+    <div class="certs rv" aria-label="Certifications and hackathons">
+      <span><b>JavaScript Essentials 1</b> Cisco · 2025</span>
+      <span><b>Java Programming I</b> Univ. of Helsinki · 2024</span>
+      <span><b>Hackathon</b> DLSU-D · 2024</span>
+      <span><b>Hackathon</b> YSES, UP Los Baños · 2024</span>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section class="band contact" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
-    <div>
-      <h2 id="contact-title" class="rv">Let's build something that passes.</h2>
-      <p class="lede rv" style="margin-top:18px">I'm open to entry-level roles in QA automation, software testing and software engineering, and to internships and collaborations. The fastest way to reach me is email.</p>
-      <div class="actions rv"><a class="btn primary" href="mailto:angelvheamelindo01@gmail.com">Email me</a><a class="btn" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a></div>
+<section class="contact pad" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="contact-title">Let's build something <em>great.</em></h2>
+      <p>Hiring for QA automation, testing or software engineering? I'd love to talk.</p>
+      <div class="actions"><a class="btn white mag" href="mailto:angelvheamelindo01@gmail.com">Email me <span class="ar" aria-hidden="true">→</span></a><a class="btn mag" href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Download résumé</a></div>
     </div>
-    <div class="cards rv">
-      <div class="cline"><div><small>Email</small><strong id="email">angelvheamelindo01@gmail.com</strong></div><button class="copy" type="button" id="copy" aria-describedby="email">Copy</button></div>
+    <div class="clist rv">
+      <div class="cline"><div><small>Email</small><strong id="email">angelvheamelindo01@gmail.com</strong></div><button class="copy" type="button" id="copy">Copy</button></div>
       <a class="cline" href="https://www.linkedin.com/in/angelvheamelindo/" target="_blank" rel="noopener"><div><small>LinkedIn</small><strong>in/angelvheamelindo</strong></div><svg aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg><span class="sr"> (opens in a new tab)</span></a>
       <a class="cline" href="https://github.com/vhelvet" target="_blank" rel="noopener"><div><small>GitHub</small><strong>github.com/vhelvet</strong></div><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg><span class="sr"> (opens in a new tab)</span></a>
     </div>
@@ -339,16 +196,65 @@
 
 <footer>
   <div class="wrap">
-    <div><strong>Angel Vhea Melindo</strong><p style="margin:0">Software engineer in the making, based in Cavite, Philippines.<br>© <span id="year">2026</span> Angel Vhea P. Melindo. Built by hand: HTML, CSS and a little JavaScript.</p></div>
-    <nav aria-label="Footer"><ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-    <ul><li><a href="https://github.com/vhelvet" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.linkedin.com/in/angelvheamelindo/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="assets/Angel_Vhea_Melindo_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a></li><li><a href="#home">Back to top ↑</a></li></ul>
+    <span>© <span id="year">2026</span> Angel Vhea P. Melindo · Designed and built by hand.</span>
+    <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="https://github.com/vhelvet" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/angelvheamelindo/" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
   </div>
 </footer>
 
+<!-- Case studies -->
+<dialog class="cs" id="cs-aipheed" aria-labelledby="cs-aipheed-t"><div class="cs-in">
+  <div class="cs-top"><div><p class="kind">Undergraduate thesis · Apr–Dec 2026</p><h2 id="cs-aipheed-t">aiPHeed</h2></div><button class="close" type="button" data-close aria-label="Close case study">✕</button></div>
+  <p class="lead">Forecasts food-insecurity risk for the five CALABARZON provinces one and two quarters ahead, and explains every forecast.</p>
+  <div class="cs-metrics"><div><strong>86.1%</strong><span>accuracy, 1 quarter ahead (AUC 0.898)</span></div><div><strong>84.7%</strong><span>accuracy, 2 quarters ahead (AUC 0.899)</span></div><div><strong>62.5%</strong><span>persistence baseline</span></div></div>
+  <div class="cs-shots"><button type="button" data-full="assets/img/aip-shap-1600.webp"><img src="assets/img/aip-shap-800.webp" width="800" height="478" loading="lazy" alt="SHAP driver groups for a province forecast"></button><button type="button" data-full="assets/img/aip-news-1600.webp"><img src="assets/img/aip-news-800.webp" width="800" height="478" loading="lazy" alt="Province view with municipality ranking and news context"></button></div>
+  <div class="cs-sec"><h3>Problem</h3><p>Provincial food-insecurity surveys arrive about six quarters after fieldwork, too late for the Department of Agriculture's Region IV-A planners.</p></div>
+  <div class="cs-sec"><h3>Solution</h3><p>A small, regularised LightGBM model (FINAL, RATE + MIND) forecasts change from each province's latest survey level, using only data published before each issue date.</p></div>
+  <div class="cs-sec"><h3>Features</h3><ul><li>Risk map, one and two quarters ahead, with 90% ranges</li><li>SHAP contributions behind every forecast</li><li>Filipino and English news scored by an XLM-RoBERTa zero-shot model</li><li>Ranking of 142 cities and municipalities; PDF reports</li></ul></div>
+  <div class="cs-sec"><h3>Stack</h3><p>Python · LightGBM · SHAP · pandas · scikit-learn · FastAPI · SQLite · pytest · React 18 · TypeScript · Leaflet · Tailwind · Docker · Render · Vercel</p></div>
+  <div class="cs-sec"><h3>My role</h3><p>I led the ML and backend work: the model, the walk-forward evaluation and the FastAPI API with 329 integration tests. I wrote 450+ of the project's 650+ commits. Team: Princess Gwenn Destura, Christina Esico and me.</p></div>
+  <p class="note">Walk-forward test on 72 provincial forecasts per lead time. Forecasts are model estimates, not official statistics.</p>
+  <div class="actions"><a class="btn fill" href="https://aipheed.vercel.app/" target="_blank" rel="noopener">Live website ↗</a><a class="btn ghost" href="https://github.com/vhelvet/aiPHeed" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code</a></div>
+</div></dialog>
+
+<dialog class="cs" id="cs-verifeed" aria-labelledby="cs-verifeed-t"><div class="cs-in">
+  <div class="cs-top"><div><p class="kind">Team capstone · Dec 2025</p><h2 id="cs-verifeed-t">VeriFeed</h2></div><button class="close" type="button" data-close aria-label="Close case study">✕</button></div>
+  <p class="lead">A Chrome and Edge extension that checks Facebook videos for facial manipulation and shows a verdict in the feed.</p>
+  <div class="cs-metrics"><div><strong>2 stores</strong><span>Chrome Web Store and Edge Add-ons</span></div><div><strong>ResNeXt-50</strong><span>+ LSTM detection model</span></div><div><strong>In-feed</strong><span>results while you scroll</span></div></div>
+  <div class="cs-shots"><button type="button" data-full="assets/img/vf-install-1600.webp"><img src="assets/img/vf-install-800.webp" width="800" height="500" loading="lazy" alt="Install section with Chrome and Edge store links"></button><button type="button" data-full="assets/img/vf-features-1600.webp"><img src="assets/img/vf-features-800.webp" width="800" height="500" loading="lazy" alt="VeriFeed features section"></button></div>
+  <div class="cs-sec"><h3>Problem</h3><p>Manipulated videos spread faster than people can check them.</p></div>
+  <div class="cs-sec"><h3>Solution</h3><p>A content script adds detection to Facebook videos. A Flask API crops faces from sampled frames and scores them with ResNeXt-50 + LSTM.</p></div>
+  <div class="cs-sec"><h3>Features</h3><ul><li>In-feed scanning with confidence scores</li><li>Web platform with JWT, OTP email verification and 2FA</li><li>Published on two browser stores</li></ul></div>
+  <div class="cs-sec"><h3>Stack</h3><p>PyTorch · OpenCV · face_recognition · Flask · Django REST · JWT · Chrome Extension MV3 · Vue 3 · Railway</p></div>
+  <div class="cs-sec"><h3>My role</h3><p>I trained the detection models, built the extension UI and the Facebook content script, and fixed issues in the deployed API. Team: Princess Gwenn Destura, Christina Esico and me. The project builds on an open-source detector (GPL-3.0).</p></div>
+  <div class="actions"><a class="btn fill" href="https://verifeed.vercel.app/" target="_blank" rel="noopener">Live website ↗</a><a class="btn ghost" href="https://github.com/vhelvet/verifeed" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code</a></div>
+</div></dialog>
+
+<dialog class="cs" id="cs-bean" aria-labelledby="cs-bean-t"><div class="cs-in">
+  <div class="cs-top"><div><p class="kind">Team project · May 2025</p><h2 id="cs-bean-t">Bean There</h2></div><button class="close" type="button" data-close aria-label="Close case study">✕</button></div>
+  <p class="lead">A café directory for Dasmariñas, Cavite, that helps people find and support local coffee shops.</p>
+  <div class="cs-shots"><button type="button" data-full="assets/img/bt-cafe-1600.webp"><img src="assets/img/bt-cafe-800.webp" width="800" height="500" loading="lazy" alt="Café page with a favourite button"></button><button type="button" data-full="assets/img/bt-about-1600.webp"><img src="assets/img/bt-about-800.webp" width="800" height="500" loading="lazy" alt="About section and community feedback ratings"></button></div>
+  <div class="cs-sec"><h3>Users</h3><p>Students and residents looking for small local cafés that big platforms overlook.</p></div>
+  <div class="cs-sec"><h3>Features</h3><ul><li>Search by price and location, plus an "open at" filter that handles midnight closing times</li><li>Reviews that recalculate each café's rating automatically</li><li>Favourites, accounts and password reset; only staff can manage cafés</li></ul></div>
+  <div class="cs-sec"><h3>Design</h3><p>Warm coffee tones and large café photography, so browsing feels like walking past café windows.</p></div>
+  <div class="cs-sec"><h3>Stack</h3><p>Django REST Framework · MySQL / SQLite · Vue 3 · Vite · Pinia · Tailwind CSS · Vercel</p></div>
+  <div class="cs-sec"><h3>My role</h3><p>I designed the SQL schema and built the Django REST API for search, filters, reviews and favourites, with API tests. I also contributed to the Vue 3 frontend. Team: Christina Esico, Criselda and me.</p></div>
+  <div class="actions"><a class="btn fill" href="https://bean-there-cd.vercel.app/" target="_blank" rel="noopener">Live website ↗</a><a class="btn ghost" href="https://github.com/vhelvet/bean-there" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code</a></div>
+</div></dialog>
+
+<dialog class="cs" id="cs-nier" aria-labelledby="cs-nier-t"><div class="cs-in">
+  <div class="cs-top"><div><p class="kind">Course project · May 2026</p><h2 id="cs-nier-t">NieR: Automata</h2></div><button class="close" type="button" data-close aria-label="Close case study">✕</button></div>
+  <p class="lead">An interactive simulator that draws regular expressions as a DFA, a CFG and a PDA, then animates test strings through them.</p>
+  <div class="cs-shots"><button type="button" data-full="assets/img/at-dfa-1600.webp"><img src="assets/img/at-dfa-800.webp" width="800" height="494" loading="lazy" alt="DFA with input tape and current state"></button><button type="button" data-full="assets/img/at-regex-1600.webp"><img src="assets/img/at-regex-800.webp" width="800" height="235" loading="lazy" alt="Regular expression picker and test-string inputs"></button></div>
+  <div class="cs-sec"><h3>Concept</h3><p>Turns abstract machines into something you can watch: the tape is read symbol by symbol while states and transitions light up.</p></div>
+  <div class="cs-sec"><h3>Features</h3><ul><li>DFA, CFG and PDA views for two compound expressions</li><li>Step-by-step and auto-play runs, including the empty string</li><li>Accept/reject verdicts, dark mode and a user manual</li></ul></div>
+  <div class="cs-sec"><h3>Stack</h3><p>Vue 3 · D3.js · Vite · Vercel</p></div>
+  <div class="cs-sec"><h3>My role</h3><p>I built the DFA simulation (animated transitions, run controls, live state) and derived the pushdown automaton for the binary expression. Team: Juan Carlos Laran, Lorenz Lie Leovonchiong, Marielle Joy Malla and me.</p></div>
+  <div class="actions"><a class="btn fill" href="https://nier-automata-theory.vercel.app/" target="_blank" rel="noopener">Live website ↗</a><a class="btn ghost" href="https://github.com/vhelvet/NieR-Automata" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>Source code</a></div>
+</div></dialog>
+
+<dialog class="lb" id="lb" aria-label="Screenshot preview"><img id="lb-img" alt=""><p><span id="lb-cap"></span><button class="btn small ghost" type="button" id="lb-close">Close</button></p></dialog>
 <button class="toTop" id="toTop" type="button" aria-label="Back to top">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog class="lb" id="lb" aria-label="Screenshot preview"><img id="lb-img" alt=""><p><span id="lb-cap"></span><button type="button" id="lb-close">Close</button></p></dialog>
-
 <script src="main.js" defer></script>
 </body>
 </html>
