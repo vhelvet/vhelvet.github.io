@@ -253,7 +253,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id));
   movePill(links.find(a => a.getAttribute('href') === '#' + id));
 }), {rootMargin: '-45% 0px -50% 0px'});
-['home','about','projects','skills','team','journey','contact'].forEach(id => spy.observe($('#' + id)));
+['home','about','projects','skills','team','journey','certificates','contact'].forEach(id => spy.observe($('#' + id)));
 function setMenu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
 menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
