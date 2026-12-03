@@ -174,6 +174,59 @@ function openLB(src, cap, alt) { lbImg.src = src.replace('-800.webp', '-1600.web
 $('#lb-close').addEventListener('click', () => lb.close());
 lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
+/* ---------- Certificates coverflow ---------- */
+{
+  const cf = $('#cf'), slides = $$('.cslide', cf), info = $('#cfInfo'), thumbs = $$('.cthumb'), prog = $('#cfProg');
+  const N = slides.length, AUTO = 4800;
+  let ci = 0, auto = null, visible = false, hover = false, dragX = null, dx = 0, moved = false;
+  function place() {
+    slides.forEach((s, i) => {
+      let o = i - ci; if (o > N / 2) o -= N; if (o < -N / 2) o += N;
+      s.style.setProperty('--o', o); s.style.setProperty('--a', Math.abs(o));
+      s.style.zIndex = 10 - Math.abs(o);
+      s.classList.toggle('on', o === 0); s.classList.toggle('far', Math.abs(o) > 2);
+      s.setAttribute('aria-hidden', o !== 0); s.tabIndex = -1;
+    });
+    thumbs.forEach((t, i) => t.setAttribute('aria-current', i === ci));
+    const s = slides[ci].dataset;
+    info.innerHTML = `<div class="in"><span class="count">${ci + 1} of ${N}</span><p class="ck">${esc(s.kind)}</p><h3>${esc(s.title)}</h3><p class="cm">${esc(s.meta)}</p>
+      <div class="acts"><button class="btn small fill" type="button" data-zoom>View full size ⤢</button>${s.verify ? `<a class="btn small ghost" href="${esc(s.verify)}" target="_blank" rel="noopener">Verify ↗<span class="sr"> (opens in a new tab)</span></a>` : ''}</div></div>`;
+    if (!reduce) { prog.style.transition = 'none'; prog.style.width = '0%'; void prog.offsetWidth; if (auto) { prog.style.transition = `width ${AUTO}ms linear`; prog.style.width = '100%'; } }
+  }
+  const go = i => { ci = (i + N) % N; place(); };
+  const zoom = () => { const s = slides[ci]; openLB(s.dataset.full, s.dataset.title, $('img', s).alt); };
+  function play() { clearInterval(auto); auto = null; if (reduce || !visible || hover) { place(); return; } auto = setInterval(() => go(ci + 1), AUTO); place(); }
+  $('#cfPrev').addEventListener('click', e => { e.stopPropagation(); go(ci - 1); play(); });
+  $('#cfNext').addEventListener('click', e => { e.stopPropagation(); go(ci + 1); play(); });
+  thumbs.forEach(t => t.addEventListener('click', () => { go(+t.dataset.go); play(); }));
+  info.addEventListener('click', e => { if (e.target.closest('[data-zoom]')) zoom(); });
+  cf.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(ci + 1); play(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(ci - 1); play(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); zoom(); }
+  });
+  cf.addEventListener('pointerdown', e => { if (e.target.closest('.cf-nav')) return; dragX = e.clientX; dx = 0; moved = false; cf.setPointerCapture(e.pointerId); });
+  cf.addEventListener('pointermove', e => {
+    if (dragX === null) return; dx = e.clientX - dragX;
+    if (Math.abs(dx) > 6) { moved = true; cf.classList.add('dragging'); slides.forEach(s => s.style.setProperty('--drag', dx * .6 + 'px')); }
+  });
+  const end = e => {
+    if (dragX === null) return;
+    cf.classList.remove('dragging'); slides.forEach(s => s.style.removeProperty('--drag'));
+    if (moved && Math.abs(dx) > 50) { go(ci + (dx < 0 ? 1 : -1)); play(); }
+    else if (!moved) { const s = document.elementFromPoint(e.clientX, e.clientY)?.closest('.cslide'); if (s) { const i = +s.dataset.i; if (i === ci) zoom(); else { go(i); play(); } } }
+    dragX = null;
+  };
+  cf.addEventListener('pointerup', end); cf.addEventListener('pointercancel', () => { dragX = null; cf.classList.remove('dragging'); slides.forEach(s => s.style.removeProperty('--drag')); });
+  cf.addEventListener('pointerenter', () => { hover = true; play(); });
+  cf.addEventListener('pointerleave', () => { hover = false; play(); });
+  cf.addEventListener('focusin', () => { hover = true; play(); });
+  cf.addEventListener('focusout', () => { hover = false; play(); });
+  const cfIO = new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); }, {threshold: .4});
+  cfIO.observe(cf);
+  place();
+}
+
 /* ---------- Skills orbit ---------- */
 const SK = [
   // [icon, name, category, where, mono]
